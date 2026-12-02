@@ -17,3 +17,33 @@ repository:
     - supply-chain-security
     - ai-agents
     - github-app
+
+rulesets:
+  # Required CI checks on the default branch. Repo admins
+  # (RepositoryRole 5) may bypass. Without one, an approval alone could
+  # merge a PR with red CI, and bump-bot's own merge gate refuses to turn
+  # on auto-merge on a branch that requires no status checks.
+  - name: "safe-settings: bump-bot required checks"
+    target: branch
+    enforcement: active
+
+    conditions:
+      ref_name:
+        include:
+          - "~DEFAULT_BRANCH"
+        exclude: []
+
+    bypass_actors:
+      - actor_id: 5
+        actor_type: RepositoryRole
+        bypass_mode: always
+
+    rules:
+      - type: required_status_checks
+        parameters:
+          strict_required_status_checks_policy: false
+          # "test" is ci.yml's only job: actionlint, shellcheck and the
+          # merge gate's tests. Switch to an always-run "CI OK" aggregate,
+          # like vibe-check's, once ci.yml has jobs that some PRs skip.
+          required_status_checks:
+            - context: "test"
