@@ -20,13 +20,13 @@ repository:
 # Colors are quoted and keep GitHub's stored case: safe-settings compares
 # them as exact strings.
 #
-# gh-hud's hold label (it auto-merges PRs here). Without this entry a sync
+# The hold label (PRs here can auto-merge). Without this entry a sync
 # would delete it, and with it the hold on any PR that carries it.
 labels:
   include:
     - name: hold
       color: 'B60205'
-      description: "gh-hud: don't auto-merge; a person looks first"
+      description: "Don't auto-merge; a person looks first"
   exclude:
     - name: ".*"
 
@@ -35,7 +35,7 @@ labels:
 # both rulesets, so the suborg ruleset's approval rule still holds.
 #
 # "Check module" is ci.yml's job: frontmatter and relative links in
-# module/. gh-hud auto-merges PRs here, so nothing should merge before CI.
+# module/. PRs here can auto-merge, so nothing should merge before CI.
 rulesets:
   - name: "safe-settings: review-council required checks"
     target: branch
