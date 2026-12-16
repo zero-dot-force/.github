@@ -36,7 +36,7 @@ repository:
 
 # Standard labels across all repos. Additive only: the catch-all
 # exclude keeps safe-settings from deleting labels it does not declare
-# (e.g. reading-stone's `blog`, gh-hud's `hold`). Treat label deletion
+# (e.g. reading-stone's `blog`, the auto-merge `hold`). Treat label deletion
 # as a separately reviewed change.
 labels:
   include:
